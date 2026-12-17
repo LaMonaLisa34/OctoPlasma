@@ -1,0 +1,42 @@
+# Build artifacts
+*.zip
+*.plasmoid
+*.qmlc
+*.jsc
+
+# Backups and temporary files
+*.bak
+*.backup
+*_backup_*
+*.old
+*.orig
+*.tmp
+*~
+*.swp
+*.swo
+
+# IDE and editor files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+
+# Sensitive data
+.env
+*.local
+.env.local
+
+# Node/npm (if added in future)
+node_modules/
+npm-debug.log
+
+# Python (if added in future)
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Generated caches
+.qmlcache/
+.cache/
