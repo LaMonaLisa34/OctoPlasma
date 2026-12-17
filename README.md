@@ -31,6 +31,16 @@ No local Python service or TP-Link client library is used.
 
 ## Installation
 
+### Install a release (recommended)
+
+Download `OctoPlasma.plasmoid` from the [latest release](https://github.com/LaMonaLisa34/OctoPlasma/releases/latest), then install it as your normal user:
+
+```bash
+kpackagetool6 --type Plasma/Applet --install OctoPlasma.plasmoid
+```
+
+To update, use `--upgrade` instead of `--install`; your printers and settings are kept. To remove it: `kpackagetool6 --type Plasma/Applet --remove org.plasma.octoprint`. You can also use **Add Widgets → Get New Widgets → Install Widget From Local File**. No script is needed.
+
 ### Install from a local checkout
 
 Run the installer as your normal user:
@@ -47,12 +57,12 @@ From the project root, create an archive whose root contains `metadata.json` and
 
 ```bash
 cd package
-zip -r ../OctoPlasma.plasmoid .
+zip -rX ../OctoPlasma.plasmoid .
 cd ..
 kpackagetool6 --type Plasma/Applet --install OctoPlasma.plasmoid
 ```
 
-For an update, use `--upgrade` with the archive. Installation through a Plasma package manager or the KDE Store does not require `install.sh`. This project has not been published to the KDE Store.
+For an update, use `--upgrade` with the archive. Installation from an archive does not require `install.sh`.
 
 ### Update and remove
 
@@ -134,12 +144,15 @@ The automated checks in this repository use mocked APIs: no hardware action, Pla
 - The plug control has only been validated on the author's own setup.
 - Camera snapshots are supported; arbitrary MJPEG streams are not guaranteed.
 - Plug discovery is performed by the OctoPrint plugin, not by OctoPlasma.
+- The interface is English only for now: there is no translation catalog yet (planned for 0.4.0).
+- The widget icon shown in the Plasma widget picker may be generic when installed from the `.plasmoid` file alone; the logo inside the widget is unaffected.
 - No historical printer metrics or appearance controls are implemented.
 - No real-device compatibility is claimed for HS100, HS110, or other models.
 
 ## Roadmap
 
 - Extend the mocked API tests to cover the QML configuration flows.
+- Planned for 0.4.0: KWallet storage for API keys and translation catalogs.
 - Evaluate a secure credential-storage integration that preserves existing configurations.
 - Add and validate translation catalogs for French and other locales.
 - Test the widget across supported Plasma window and panel layouts.
@@ -163,6 +176,8 @@ MIT. See [LICENSE](LICENSE).
 OctoPlasma is an independent project, not affiliated with or endorsed by OctoPrint, TP-Link, or KDE.
 
 ## Development
+
+Changes per version are listed in [CHANGELOG.md](CHANGELOG.md). Maintainers: see [docs/RELEASING.md](docs/RELEASING.md) to publish a version.
 
 The package is in `package/`. Main QML UI: `package/contents/ui/main.qml`; printer settings: `package/contents/ui/configPrinters.qml`; general settings: `package/contents/ui/configGeneral.qml`; OctoPrint client: `package/contents/ui/Api.js`.
 

@@ -180,27 +180,27 @@ test("stream URLs saved earlier are displayed through their snapshot endpoint", 
 
 test("the default snapshot URL is derived from the printer address", () => {
     const api = loadApi()
-    assert.equal(api.defaultSnapshotUrl("192.168.1.76"), "http://192.168.1.76/webcam/?action=snapshot")
+    assert.equal(api.defaultSnapshotUrl("192.168.1.50"), "http://192.168.1.50/webcam/?action=snapshot")
     assert.equal(api.defaultSnapshotUrl("http://octopi:5000/"), "http://octopi:5000/webcam/?action=snapshot")
     assert.equal(api.defaultSnapshotUrl("bad address"), "")
 })
 
 test("loopback webcam URLs reported by OctoPrint use the server address instead", () => {
     const api = loadApi()
-    assert.equal(api.snapshotUrl("http://192.168.1.76", "http://127.0.0.1:8080/?action=snapshot", 1),
-                 "http://192.168.1.76/webcam/?action=snapshot&_=1")
+    assert.equal(api.snapshotUrl("http://192.168.1.50", "http://127.0.0.1:8080/?action=snapshot", 1),
+                 "http://192.168.1.50/webcam/?action=snapshot&_=1")
     assert.equal(api.snapshotUrl("http://localhost:5000", "http://127.0.0.1:8080/?action=snapshot", 1),
                  "http://127.0.0.1:8080/?action=snapshot&_=1")
     let result
-    api.detectWebcam("http://192.168.1.76", "key", (url) => { result = url })
+    api.detectWebcam("http://192.168.1.50", "key", (url) => { result = url })
     FakeXMLHttpRequest.requests[0].respond(200, { webcam: { snapshotUrl: "http://127.0.0.1:8080/?action=snapshot" } })
-    assert.equal(result, "http://192.168.1.76/webcam/?action=snapshot")
+    assert.equal(result, "http://192.168.1.50/webcam/?action=snapshot")
 })
 
 test("a snapshot URL missing the /webcam/ path is completed", () => {
     const api = loadApi()
-    assert.equal(api.snapshotUrl("http://192.168.1.76", "http://192.168.1.76/?action=snapshot", 1),
-                 "http://192.168.1.76/webcam/?action=snapshot&_=1")
-    assert.equal(api.snapshotUrl("http://192.168.1.76", "http://192.168.1.76:8080/?action=snapshot", 1),
-                 "http://192.168.1.76:8080/?action=snapshot&_=1")
+    assert.equal(api.snapshotUrl("http://192.168.1.50", "http://192.168.1.50/?action=snapshot", 1),
+                 "http://192.168.1.50/webcam/?action=snapshot&_=1")
+    assert.equal(api.snapshotUrl("http://192.168.1.50", "http://192.168.1.50:8080/?action=snapshot", 1),
+                 "http://192.168.1.50:8080/?action=snapshot&_=1")
 })

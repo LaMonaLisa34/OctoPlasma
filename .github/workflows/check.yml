@@ -1,0 +1,17 @@
+name: Package checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n install.sh uninstall.sh scripts/build-plasmoid.sh
+      - run: node --test tests/Api.test.js
+      - run: bash scripts/build-plasmoid.sh

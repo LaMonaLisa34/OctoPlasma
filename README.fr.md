@@ -31,6 +31,16 @@ Aucun service Python local ni bibliothèque TP-Link locale ne sont utilisés.
 
 ## Installation
 
+### Installer une release (recommandé)
+
+Téléchargez `OctoPlasma.plasmoid` depuis la [dernière release](https://github.com/LaMonaLisa34/OctoPlasma/releases/latest), puis installez-le avec votre utilisateur habituel :
+
+```bash
+kpackagetool6 --type Plasma/Applet --install OctoPlasma.plasmoid
+```
+
+Pour mettre à jour, utilisez `--upgrade` à la place de `--install` ; vos imprimantes et réglages sont conservés. Pour désinstaller : `kpackagetool6 --type Plasma/Applet --remove org.plasma.octoprint`. Vous pouvez aussi passer par **Ajouter des composants graphiques → Obtenir de nouveaux composants → Installer depuis un fichier local**. Aucun script n’est nécessaire.
+
 ### Depuis une copie locale du projet
 
 Lancez l’installation avec votre compte utilisateur habituel :
@@ -47,12 +57,12 @@ Depuis la racine du projet, créez une archive dont la racine contient `metadata
 
 ```bash
 cd package
-zip -r ../OctoPlasma.plasmoid .
+zip -rX ../OctoPlasma.plasmoid .
 cd ..
 kpackagetool6 --type Plasma/Applet --install OctoPlasma.plasmoid
 ```
 
-Pour une mise à jour, utilisez `--upgrade` avec l’archive. Une installation par un gestionnaire de paquets Plasma ou depuis le KDE Store ne dépend pas de `install.sh`. Le projet n’a pas été publié sur le KDE Store.
+Pour une mise à jour, utilisez `--upgrade` avec l’archive. L’installation depuis une archive ne dépend pas de `install.sh`.
 
 ### Mise à jour et désinstallation
 
@@ -134,12 +144,15 @@ Les contrôles automatisés du dépôt utilisent des API simulées : aucune comm
 - Le contrôle des prises n’a été validé que sur l’installation de l’auteur.
 - Les instantanés webcam sont pris en charge ; les flux MJPEG arbitraires ne sont pas garantis.
 - La découverte des prises est effectuée par le plugin OctoPrint, pas par OctoPlasma.
+- L’interface n’existe qu’en anglais pour l’instant : pas de catalogue de traduction (prévu pour la 0.4.0).
+- L’icône du widget dans le sélecteur de widgets Plasma peut être générique après une installation depuis le seul fichier `.plasmoid` ; le logo dans le widget n’est pas concerné.
 - Il n’y a pas d’historique des métriques ni de réglage d’apparence.
 - Aucune compatibilité matérielle n’est annoncée pour les HS100, HS110 ou autres modèles.
 
 ## Feuille de route
 
 - Étendre les tests simulés aux parcours de configuration QML.
+- Prévu pour la 0.4.0 : stockage des clés API dans KWallet et catalogues de traduction.
 - Étudier une intégration de stockage sécurisé des identifiants qui préserve les configurations existantes.
 - Ajouter des catalogues de traduction français et autres langues, puis les valider.
 - Tester le widget dans les différents layouts Plasma, bureau et panneau.
@@ -163,6 +176,8 @@ MIT. Voir [LICENSE](LICENSE).
 OctoPlasma est un projet indépendant, sans lien ni approbation de la part d’OctoPrint, de TP-Link ou de KDE.
 
 ## Développement
+
+Les changements de chaque version sont listés dans [CHANGELOG.md](CHANGELOG.md). Mainteneurs : voir [docs/RELEASING.md](docs/RELEASING.md) pour publier une version.
 
 Le paquet se trouve dans `package/`. Interface principale : `package/contents/ui/main.qml` ; paramètres des imprimantes : `package/contents/ui/configPrinters.qml` ; paramètres généraux : `package/contents/ui/configGeneral.qml` ; client OctoPrint : `package/contents/ui/Api.js`.
 
