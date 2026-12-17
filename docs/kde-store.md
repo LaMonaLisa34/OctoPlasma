@@ -11,7 +11,7 @@ Text to paste into the KDE Store (store.kde.org) product page. Update it togethe
 - **Source / bug reports:** https://github.com/LaMonaLisa34/OctoPlasma · https://github.com/LaMonaLisa34/OctoPlasma/issues
 - **File to upload:** `OctoPlasma.plasmoid` from the matching GitHub release
 - **Screenshots:** the three files in [screenshots/](screenshots)
-- **Icon:** upload `package/contents/images/scalable/apps/org.plasma.octoprint.svg` (or a PNG export) as the product icon
+- **Icon:** upload [kde-store-icon.png](kde-store-icon.png) (256 × 256, transparent, exported from the logo SVG)
 
 ## English
 

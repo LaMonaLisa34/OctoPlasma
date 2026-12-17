@@ -145,7 +145,7 @@ The automated checks in this repository use mocked APIs: no hardware action, Pla
 - Camera snapshots are supported; arbitrary MJPEG streams are not guaranteed.
 - Plug discovery is performed by the OctoPrint plugin, not by OctoPlasma.
 - The interface is English only for now: there is no translation catalog yet (planned for 0.4.0).
-- The widget icon shown in the Plasma widget picker may be generic when installed from the `.plasmoid` file alone; the logo inside the widget is unaffected.
+- The Plasma widget picker shows the system printer icon, not the OctoPlasma logo (a package cannot ship its own picker icon); the logo is shown inside the widget.
 - No historical printer metrics or appearance controls are implemented.
 - No real-device compatibility is claimed for HS100, HS110, or other models.
 

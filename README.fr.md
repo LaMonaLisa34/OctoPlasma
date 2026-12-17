@@ -145,7 +145,7 @@ Les contrôles automatisés du dépôt utilisent des API simulées : aucune comm
 - Les instantanés webcam sont pris en charge ; les flux MJPEG arbitraires ne sont pas garantis.
 - La découverte des prises est effectuée par le plugin OctoPrint, pas par OctoPlasma.
 - L’interface n’existe qu’en anglais pour l’instant : pas de catalogue de traduction (prévu pour la 0.4.0).
-- L’icône du widget dans le sélecteur de widgets Plasma peut être générique après une installation depuis le seul fichier `.plasmoid` ; le logo dans le widget n’est pas concerné.
+- Le sélecteur de widgets Plasma affiche l’icône système d’imprimante et non le logo OctoPlasma (un paquet ne peut pas embarquer sa propre icône de sélecteur) ; le logo apparaît dans le widget.
 - Il n’y a pas d’historique des métriques ni de réglage d’apparence.
 - Aucune compatibilité matérielle n’est annoncée pour les HS100, HS110 ou autres modèles.
 
