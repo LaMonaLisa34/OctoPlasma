@@ -4,6 +4,10 @@
 
 <h1 align="center">OctoPlasma</h1>
 
+<p align="center">
+  <a href="https://www.opendesktop.org/p/2384595/"><img src="https://img.shields.io/badge/KDE%20Store-OctoPlasma%200.3.0-1d99f3?logo=kde&logoColor=white" alt="Available on KDE Store"></a>
+</p>
+
 <p align="center">Monitor OctoPrint servers and 3D printers from KDE Plasma 6.</p>
 
 OctoPlasma is an experimental Plasma 6 widget for monitoring multiple OctoPrint servers. Webcam previews and TP-Link smart-plug controls are optional. The widget talks directly to OctoPrint; it does not install a service on the desktop.
@@ -31,7 +35,11 @@ No local Python service or TP-Link client library is used.
 
 ## Installation
 
-### Install a release (recommended)
+### From the KDE Store (recommended)
+
+Version 0.3.0 is publicly available on the [KDE Store](https://www.opendesktop.org/p/2384595/). In Plasma, right-click the desktop or a panel, choose **Add Widgets… → Get New Widgets… → Download New Plasma Widgets**, search for **OctoPlasma**, and click **Install**. Then add it from the widget picker. Updates are offered by the same dialog and keep your printers and settings.
+
+### Install a release from GitHub (manual alternative)
 
 Download `OctoPlasma.plasmoid` from the [latest release](https://github.com/LaMonaLisa34/OctoPlasma/releases/latest), then install it as your normal user:
 

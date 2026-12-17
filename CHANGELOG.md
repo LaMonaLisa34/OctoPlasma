@@ -2,7 +2,7 @@
 
 ## 0.3.0
 
-First public release.
+First public release, also available on the [KDE Store](https://www.opendesktop.org/p/2384595/).
 
 - Monitor several OctoPrint servers: server reachability, printer connection and job state are shown separately, with progress, time left and nozzle/bed temperatures and targets.
 - Webcam snapshot preview in each printer card, refreshed every 3 seconds without flicker, keeping the image proportions. It works even when the printer is off or disconnected.
